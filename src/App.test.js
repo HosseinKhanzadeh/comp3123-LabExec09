@@ -1,8 +1,19 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import axios from 'axios';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('axios');
+
+test('renders Random Users heading', async () => {
+  axios.get.mockResolvedValue({
+    data: { results: [] }
+  });
+
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const headingElement = screen.getByText(/Random Users/i);
+  expect(headingElement).toBeInTheDocument();
+  
+  await waitFor(() => {
+    expect(axios.get).toHaveBeenCalled();
+  });
 });
